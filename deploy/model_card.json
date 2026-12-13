@@ -1,0 +1,43 @@
+{
+  "name": "seoul-bike-demand-rf",
+  "what": "Random forest forecasting bikes rented per hour in the whole city of Seoul, from calendar and weather forecast",
+  "trained_on": "2017-12-01 to 2018-11-30 (refit on the full year after the test)",
+  "inputs": [
+    "hour",
+    "dow",
+    "temp",
+    "humidity",
+    "wind",
+    "rain",
+    "snow",
+    "seasons",
+    "daytype",
+    "hour_daytype"
+  ],
+  "test_score": {
+    "metric": "WAPE",
+    "period": "2018-10-01 to 2018-11-30, model trained up to 2018-09-29",
+    "model": 0.327,
+    "todays_rule": 0.3192,
+    "naive_last_week": 0.2944
+  },
+  "cv_score": {
+    "metric": "WAPE",
+    "mean": 0.2863,
+    "nested_cv_mean": 0.295
+  },
+  "fleet_margin": {
+    "factor": 1.397,
+    "floor": 50,
+    "quantile": 0.8,
+    "basis": "P80 of real/forecast on out-of-fold validation residuals; short bike costs 4x a surplus bike"
+  },
+  "threshold": null,
+  "positive": null,
+  "versions": {
+    "python": "3.15.2",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}
